@@ -80,7 +80,7 @@ Seven lessons from Phase 13 (Tools & Protocols) and Phase 14 (Agent Engineering)
   - Applied: the context window as RAM and an external store as disk, with the agent paging between them. Builds on Stage 7 (history compression) and Stage 6 (retrieval).
   - Files: `app/memory.py`
   - Done when: a fact stated 30 turns ago is recalled after it has been evicted from the window.
-- [ ] **Stage 15 · Failure modes: why agents break**: Phase 14 · Lesson 26 ([Phase 14 folder](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/phases/14-agent-engineering))
+- [x] **Stage 15 · Failure modes: why agents break**: Phase 14 · Lesson 26 ([Phase 14 folder](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/phases/14-agent-engineering))
   - Applied: reproduce typical failures (runaway loops, invalid tool arguments, injected instructions inside tool results, context overflow) and add a guard for each.
   - Files: `test_failures.py`
   - Done when: every failure mode has a test that triggers it and a guard that catches it.
