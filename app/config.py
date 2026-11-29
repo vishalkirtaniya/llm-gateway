@@ -81,5 +81,8 @@ class Settings:
     MEMORY_MAX_EVICTED: int = 500
     MEMORY_ARCHIVAL_MAX_CHARS: int = 2000
 
+    FAILURE_CASCADE_MIN_STEPS: int = 2
+    FAILURE_ALERT_RATE: float = 0.05
+
 
 settings = Settings()
