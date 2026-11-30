@@ -11,10 +11,17 @@ from .tools import Tool, ToolCall, ToolRegistry, ToolResult, execute_call, execu
 
 FINISH_TOOL = Tool(
     name="finish",
-    description="Use when you have the complete final answer for the user. Call it exactly once, with that answer.",
+    description="Use when you have the complete final answer for the user. Call it exactly once, with that answer. "
+    'Do not use for partial results or questions. Returns {"received": true}.',
     input_schema={
         "type": "object",
-        "properties": {"answer": {"type": "string", "minLength": 1}},
+        "properties": {
+            "answer": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The complete final answer for the user",
+            }
+        },
         "required": ["answer"],
     },
     executor=lambda args: {"received": True},

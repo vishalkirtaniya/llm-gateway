@@ -87,5 +87,9 @@ class Settings:
     WORKFLOW_VOTE_SAMPLES: int = 5
     WORKFLOW_MAX_INTERATIONS: int = 5
 
+    TOOL_DESCRIPTION_MIN: int = 40
+    TOOL_DESCRIPTION_MAX: int = 1024
+    TOOL_MAX_ACTIONS: int = 3
+
 
 settings = Settings()

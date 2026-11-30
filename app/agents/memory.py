@@ -419,10 +419,16 @@ def build_memory_registry(
     registry.register(
         Tool(  # tool 1: append to core memory
             name="core_memory_append",  # name the model will call
-            description="Use to pin a short, important fact in always-visible core memory. Do not use for long details.",  # when to use it
+            description='Use when a short, important fact must stay always visible in the prompt. Do not use for long details; use archival_memory_insert instead. Returns {"section": name, "chars": new size}.',  # when to use it
             input_schema={
                 "type": "object",
-                "properties": {"section": string, "text": string},
+                "properties": {
+                    "section": {
+                        **string,
+                        "description": "Name of the core memory section",
+                    },
+                    "text": {**string, "description": "The short fact to pin"},
+                },
                 "required": ["section", "text"],
             },  # arguments
             executor=memory.core_memory_append,  # the function that runs
@@ -431,13 +437,19 @@ def build_memory_registry(
     registry.register(
         Tool(  # tool 2: edit core memory
             name="core_memory_replace",  # name the model will call
-            description="Use to correct or update text already pinned in a core memory section.",  # when to use it
+            description='Use when text already pinned in a core memory section is wrong or outdated. Do not use for adding new facts; use core_memory_append instead. Returns {"section": name, "chars": new size}.',  # when to use it
             input_schema={
                 "type": "object",
                 "properties": {
-                    "section": string,
-                    "old": string,
-                    "new": {"type": "string"},
+                    "section": {
+                        **string,
+                        "description": "Name of the core memory section",
+                    },
+                    "old": {**string, "description": "The exact text to replace"},
+                    "new": {
+                        "type": "string",
+                        "description": "The text to put in its place",
+                    },
                 },
                 "required": ["section", "old", "new"],
             },  # arguments
@@ -447,7 +459,7 @@ def build_memory_registry(
     registry.register(
         Tool(  # tool 3: write to archival memory
             name="archival_memory_insert",  # name the model will call
-            description="Use to save a fact for later recall once it no longer needs to stay in the prompt.",  # when to use it
+            description='Use when a fact should be saved for later recall but no longer needs to stay in the prompt. Do not use for short facts that must stay visible; use core_memory_append instead. Returns {"stored": record id, "total_records": count}.',  # when to use it
             input_schema={
                 "type": "object",
                 "properties": {  # arguments
@@ -455,14 +467,17 @@ def build_memory_registry(
                         "type": "string",
                         "minLength": 1,
                         "maxLength": settings.MEMORY_ARCHIVAL_MAX_CHARS,
+                        "description": "The fact to save (one fact, not a document)",
                     },  # one fact, not a document
                     "tags": {
                         "type": "array",
                         "items": {"type": "string"},
+                        "description": "Optional labels for the fact",
                     },  # optional labels
                     "source_turn": {
                         "type": "integer",
                         "minimum": 1,
+                        "description": "Optional: the turn the fact was stated in",
                     },  # optional: the turn the fact was stated in
                 },
                 "required": ["text"],
@@ -473,12 +488,20 @@ def build_memory_registry(
     registry.register(
         Tool(  # tool 4: search archival memory
             name="archival_memory_search",  # name the model will call
-            description="Use to look up facts saved earlier when the answer is not in the visible context.",  # when to use it
+            description='Use when the answer may be in a fact saved earlier and is not in the visible context. Do not use for things said in this conversation; use conversation_search instead. Returns {"results": [{"id", "text", "tags", "score", "cite"}]}.',  # when to use it
             input_schema={
                 "type": "object",
                 "properties": {
-                    "query": string,
-                    "top_k": {"type": "integer", "minimum": 1, "maximum": 10},
+                    "query": {
+                        **string,
+                        "description": "What to look for in saved facts",
+                    },
+                    "top_k": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 10,
+                        "description": "How many facts to return (1 to 10)",
+                    },
                 },
                 "required": ["query"],
             },  # arguments
@@ -488,10 +511,15 @@ def build_memory_registry(
     registry.register(
         Tool(  # tool 5: search past conversation
             name="conversation_search",  # name the model will call
-            description="Use to find something that was said earlier in this conversation, even if it left the window.",  # when to use it
+            description='Use when you need something that was said earlier in this conversation, even if it left the window. Do not use for saved facts; use archival_memory_search instead. Returns {"results": [{"role", "text", "turn"}]}, newest first.',  # when to use it
             input_schema={
                 "type": "object",
-                "properties": {"query": string},
+                "properties": {
+                    "query": {
+                        **string,
+                        "description": "Words to look for in past messages",
+                    }
+                },
                 "required": ["query"],
             },  # arguments
             executor=memory.conversation_search,  # the function that runs

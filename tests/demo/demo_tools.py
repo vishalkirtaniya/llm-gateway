@@ -2,6 +2,7 @@
 
 import ast  # parses expressions without running them
 import operator  # the arithmetic functions we allow
+from pathlib import Path  # Stage 18 fix: Path is used below but was never imported
 from typing import Dict
 
 from .tools import Tool, ToolRegistry  # Stage 9's tool interface
