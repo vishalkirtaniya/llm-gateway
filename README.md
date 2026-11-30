@@ -97,7 +97,7 @@ The from-scratch agent track ends at Stage 15. These stages meet the same ideas 
   - Applied: the workflow patterns from "Building effective agents" (prompt chaining, routing, parallelization, orchestrator-workers, evaluator-optimizer), written as small functions and mapped onto what Stages 3 to 13 already do. Check the lesson for its exact list.
   - Files: `app/workflows/patterns.py`, `tests/test_patterns.py`
   - Done when: each pattern has an offline test with a scripted model, and each existing gateway strategy is labelled with the pattern it implements.
-- [ ] **Stage 18 · Tool schema design**: Phase 13 · Lesson 05 ([Phase 13 folder](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/phases/13-tools-and-protocols))
+- [x] **Stage 18 · Tool schema design**: Phase 13 · Lesson 05 ([Phase 13 folder](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/phases/13-tools-and-protocols))
   - Applied: review every tool in this project for name, description, argument schema and return shape, because the schema is what the model actually reads. Check the lesson for its exact rules.
   - Files: `app/agents/tools.py`, `tests/test_tool_schemas.py`
   - Done when: a lint over every registered tool passes, and a before and after comparison of tool-selection accuracy is in the evidence log.
