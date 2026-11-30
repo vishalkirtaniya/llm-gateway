@@ -85,6 +85,35 @@ Seven lessons from Phase 13 (Tools & Protocols) and Phase 14 (Agent Engineering)
   - Files: `test_failures.py`
   - Done when: every failure mode has a test that triggers it and a guard that catches it.
 
+### Framework track (LangChain and LangGraph)
+
+The from-scratch agent track ends at Stage 15. These stages meet the same ideas again through frameworks, so I can see what each one gives and what it costs. Stage 16 also classifies this project's own components with the lesson's decision tree.
+
+- [x] **Stage 16 · Agent framework tradeoffs** 🚧 _in progress_: Phase 11 · Lesson 17 ([Phase 11 folder](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/phases/11-llm-engineering))
+  - Applied: pick a framework by the shape of the problem (graph, org chart, chat, single agent), not by popularity. A table-driven decision tree returns the framework, a reason, a confidence level, alternatives, and cautions, and refuses invalid input.
+  - Files: `app/frameworks/picker.py`, `tests/test_picker.py`
+  - Done when: `tests/test_picker.py` passes (including every one of the 640 problem shapes), and `python -m app.frameworks.picker --gateway` classifies five components of this project. The lesson's two build exercises (the same task in LangGraph, CrewAI, AutoGen and Agno) wait until the frameworks are installed in Stages 19 to 21.
+- [ ] **Stage 17 · Anthropic's workflow patterns**: Phase 14 · Lesson 12 ([Phase 14 folder](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/phases/14-agent-engineering))
+  - Applied: the workflow patterns from "Building effective agents" (prompt chaining, routing, parallelization, orchestrator-workers, evaluator-optimizer), written as small functions and mapped onto what Stages 3 to 13 already do. Check the lesson for its exact list.
+  - Files: `app/workflows/patterns.py`, `tests/test_patterns.py`
+  - Done when: each pattern has an offline test with a scripted model, and each existing gateway strategy is labelled with the pattern it implements.
+- [ ] **Stage 18 · Tool schema design**: Phase 13 · Lesson 05 ([Phase 13 folder](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/phases/13-tools-and-protocols))
+  - Applied: review every tool in this project for name, description, argument schema and return shape, because the schema is what the model actually reads. Check the lesson for its exact rules.
+  - Files: `app/agents/tools.py`, `tests/test_tool_schemas.py`
+  - Done when: a lint over every registered tool passes, and a before and after comparison of tool-selection accuracy is in the evidence log.
+- [ ] **Stage 19 · Agent state machines: graphs, nodes, checkpoints**: Phase 11 · Lesson 16 ([Phase 11 folder](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/phases/11-llm-engineering))
+  - Applied: the agent loop as explicit states and transitions, with a checkpoint after every node so a run can resume.
+  - Files: `app/frameworks/state_machine.py`, `tests/test_state_machine.py`
+  - Done when: a run interrupted after step N resumes from its checkpoint and finishes with the same answer.
+- [ ] **Stage 20 · Stateful graph orchestration (part 1)**: Phase 14 · Lesson 13 ([Phase 14 folder](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/phases/14-agent-engineering))
+  - Applied: the Stage 13 plan-and-execute pipeline rebuilt as a LangGraph StateGraph (typed state, nodes, conditional edges, a checkpointer), then compared with the from-scratch version. Adds the `langgraph` dependency.
+  - Files: `app/frameworks/graph_rewoo.py`, `tests/test_graph_rewoo.py`
+  - Done when: both versions give the same answers on the same scenarios, with line counts and call counts compared in the evidence log.
+- [ ] **Stage 21 · LangChain Academy, modules 1 and 2**: [LangChain Academy](https://academy.langchain.com/) (free)
+  - Applied: work through the two modules and port one exercise onto a tool from this project.
+  - Files: `notes/langchain-academy.md`
+  - Done when: both modules are finished, with notes, and one exercise runs against a project tool.
+
 ### Extensions (planned)
 
 - [ ] **Model profiles**: one registry entry per model (token budget, extra payload fields, response parser, text cleaners) so switching models never touches the strategy code.
@@ -187,6 +216,8 @@ llm-gateway/
 │   │   ├── embeddings.py    # chunking, embeddings, cosine search
 │   │   └── context.py       # token budget, reordering, history
 ├── data/knowledge/          # text files used for retrieval
+│   └── frameworks/          # Stages 16-21: framework tradeoffs, LangGraph, LangChain Academy
+│       └── picker.py        # decision tree: which framework fits which problem shape
 ├── tests/
 │   ├── test_tools.py
 │   ├── test_agents.py
