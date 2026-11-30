@@ -84,5 +84,8 @@ class Settings:
     FAILURE_CASCADE_MIN_STEPS: int = 2
     FAILURE_ALERT_RATE: float = 0.05
 
+    WORKFLOW_VOTE_SAMPLES: int = 5
+    WORKFLOW_MAX_INTERATIONS: int = 5
+
 
 settings = Settings()

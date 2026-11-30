@@ -93,7 +93,7 @@ The from-scratch agent track ends at Stage 15. These stages meet the same ideas 
   - Applied: pick a framework by the shape of the problem (graph, org chart, chat, single agent), not by popularity. A table-driven decision tree returns the framework, a reason, a confidence level, alternatives, and cautions, and refuses invalid input.
   - Files: `app/frameworks/picker.py`, `tests/test_picker.py`
   - Done when: `tests/test_picker.py` passes (including every one of the 640 problem shapes), and `python -m app.frameworks.picker --gateway` classifies five components of this project. The lesson's two build exercises (the same task in LangGraph, CrewAI, AutoGen and Agno) wait until the frameworks are installed in Stages 19 to 21.
-- [ ] **Stage 17 · Anthropic's workflow patterns**: Phase 14 · Lesson 12 ([Phase 14 folder](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/phases/14-agent-engineering))
+- [x] **Stage 17 · Anthropic's workflow patterns**: Phase 14 · Lesson 12 ([Phase 14 folder](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/phases/14-agent-engineering))
   - Applied: the workflow patterns from "Building effective agents" (prompt chaining, routing, parallelization, orchestrator-workers, evaluator-optimizer), written as small functions and mapped onto what Stages 3 to 13 already do. Check the lesson for its exact list.
   - Files: `app/workflows/patterns.py`, `tests/test_patterns.py`
   - Done when: each pattern has an offline test with a scripted model, and each existing gateway strategy is labelled with the pattern it implements.
