@@ -91,5 +91,7 @@ class Settings:
     TOOL_DESCRIPTION_MAX: int = 1024
     TOOL_MAX_ACTIONS: int = 3
 
+    STATE_MACHINE_MAX_STEPS: int = 50
+
 
 settings = Settings()

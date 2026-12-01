@@ -101,7 +101,7 @@ The from-scratch agent track ends at Stage 15. These stages meet the same ideas 
   - Applied: review every tool in this project for name, description, argument schema and return shape, because the schema is what the model actually reads. Check the lesson for its exact rules.
   - Files: `app/agents/tools.py`, `tests/test_tool_schemas.py`
   - Done when: a lint over every registered tool passes, and a before and after comparison of tool-selection accuracy is in the evidence log.
-- [ ] **Stage 19 · Agent state machines: graphs, nodes, checkpoints**: Phase 11 · Lesson 16 ([Phase 11 folder](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/phases/11-llm-engineering))
+- [x] **Stage 19 · Agent state machines: graphs, nodes, checkpoints**: Phase 11 · Lesson 16 ([Phase 11 folder](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/phases/11-llm-engineering))
   - Applied: the agent loop as explicit states and transitions, with a checkpoint after every node so a run can resume.
   - Files: `app/frameworks/state_machine.py`, `tests/test_state_machine.py`
   - Done when: a run interrupted after step N resumes from its checkpoint and finishes with the same answer.
