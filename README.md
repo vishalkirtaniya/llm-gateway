@@ -109,7 +109,7 @@ The from-scratch agent track ends at Stage 15. These stages meet the same ideas 
   - Applied: the Stage 13 plan-and-execute pipeline rebuilt as a LangGraph StateGraph (typed state, nodes, conditional edges, a checkpointer), then compared with the from-scratch version. Adds the `langgraph` dependency.
   - Files: `app/frameworks/graph_rewoo.py`, `tests/test_graph_rewoo.py`
   - Done when: both versions give the same answers on the same scenarios, with line counts and call counts compared in the evidence log.
-- [ ] **Stage 21 · LangChain Academy, modules 1 and 2**: [LangChain Academy](https://academy.langchain.com/) (free)
+- [x] **Stage 21 · LangChain Academy, modules 1 and 2**: [LangChain Academy](https://academy.langchain.com/) (free)
   - Applied: work through the two modules and port one exercise onto a tool from this project.
   - Files: `notes/langchain-academy.md`
   - Done when: both modules are finished, with notes, and one exercise runs against a project tool.
