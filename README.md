@@ -105,7 +105,7 @@ The from-scratch agent track ends at Stage 15. These stages meet the same ideas 
   - Applied: the agent loop as explicit states and transitions, with a checkpoint after every node so a run can resume.
   - Files: `app/frameworks/state_machine.py`, `tests/test_state_machine.py`
   - Done when: a run interrupted after step N resumes from its checkpoint and finishes with the same answer.
-- [ ] **Stage 20 · Stateful graph orchestration (part 1)**: Phase 14 · Lesson 13 ([Phase 14 folder](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/phases/14-agent-engineering))
+- [x] **Stage 20 · Stateful graph orchestration (part 1)**: Phase 14 · Lesson 13 ([Phase 14 folder](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/phases/14-agent-engineering))
   - Applied: the Stage 13 plan-and-execute pipeline rebuilt as a LangGraph StateGraph (typed state, nodes, conditional edges, a checkpointer), then compared with the from-scratch version. Adds the `langgraph` dependency.
   - Files: `app/frameworks/graph_rewoo.py`, `tests/test_graph_rewoo.py`
   - Done when: both versions give the same answers on the same scenarios, with line counts and call counts compared in the evidence log.
