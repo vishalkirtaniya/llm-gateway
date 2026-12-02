@@ -1,0 +1,8 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "agent": "./app/frameworks/module_1/langgraph_app.py:agent",
+    "chef": "./app/frameworks/module_1/langgraph_app.py:chef_agent"
+  },
+  "env": "./.env"
+}
