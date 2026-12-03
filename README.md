@@ -122,7 +122,7 @@ Week 3. The graph runtime from Stages 19 and 20 grows into multi-agent workflows
   - Applied: the lesson's support-desk graph (classify, route, human gate, send) built on two engines with the same node functions: the Stage 19 scratch engine and real LangGraph. Adds a triage pause for low-confidence tickets, an approval pause that fails closed, two parallel nodes on the bug route merged by a reducer, a SQLite checkpointer, streaming, and a checkpoint-overhead benchmark. Adds the `langgraph-checkpoint-sqlite` dependency and `GRAPH_MIN_CONFIDENCE` in `app/config.py`.
   - Files: `app/frameworks/graph_support.py`, `tests/test_graph_support.py`
   - Done when: `tests/test_graph_support.py` passes with the LangGraph checks running (not skipped), both engines give the same answers on all five scenarios, a run stopped after two nodes resumes from its checkpoint with the same answer, and `python -m app.frameworks.graph_support --bench` numbers are in the evidence log.
-- [ ] **Stage 23 · Human-in-the-loop: propose, then commit**: Phase 15 · Lesson 15 ([Phase 15 folder](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/phases/15-autonomous-systems))
+- [x] **Stage 23 · Human-in-the-loop: propose, then commit**: Phase 15 · Lesson 15 ([Phase 15 folder](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/phases/15-autonomous-systems))
   - Applied: the agent proposes an action, a person approves it, and only then is it committed. Builds on the approval gate from Stage 22.
   - Files: _to be added_
   - Done when: _to be added_
