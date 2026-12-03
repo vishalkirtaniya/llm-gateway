@@ -114,6 +114,35 @@ The from-scratch agent track ends at Stage 15. These stages meet the same ideas 
   - Files: `notes/langchain-academy.md`
   - Done when: both modules are finished, with notes, and one exercise runs against a project tool.
 
+  ### Multi-Agent Workflow with Human Approval
+
+Week 3. The graph runtime from Stages 19 and 20 grows into multi-agent workflows where a person approves the consequential steps. Stage 22 is built; Stages 23 to 27 are planned, and their Applied, Files and Done-when lines get filled in as each lesson is finished.
+
+- [ ] **Stage 22 · Stateful graph orchestration (part 2): durable execution and human gates**: Phase 14 · Lesson 13 ([Phase 14 folder](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/phases/14-agent-engineering))
+  - Applied: the lesson's support-desk graph (classify, route, human gate, send) built on two engines with the same node functions: the Stage 19 scratch engine and real LangGraph. Adds a triage pause for low-confidence tickets, an approval pause that fails closed, two parallel nodes on the bug route merged by a reducer, a SQLite checkpointer, streaming, and a checkpoint-overhead benchmark. Adds the `langgraph-checkpoint-sqlite` dependency and `GRAPH_MIN_CONFIDENCE` in `app/config.py`.
+  - Files: `app/frameworks/graph_support.py`, `tests/test_graph_support.py`
+  - Done when: `tests/test_graph_support.py` passes with the LangGraph checks running (not skipped), both engines give the same answers on all five scenarios, a run stopped after two nodes resumes from its checkpoint with the same answer, and `python -m app.frameworks.graph_support --bench` numbers are in the evidence log.
+- [ ] **Stage 23 · Human-in-the-loop: propose, then commit**: Phase 15 · Lesson 15 ([Phase 15 folder](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/phases/15-autonomous-systems))
+  - Applied: the agent proposes an action, a person approves it, and only then is it committed. Builds on the approval gate from Stage 22.
+  - Files: _to be added_
+  - Done when: _to be added_
+- [ ] **Stage 24 · Orchestration patterns**: Phase 14 · Lesson 28 ([Phase 14 folder](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/phases/14-agent-engineering))
+  - Applied: the common ways to arrange several agents, compared on the same task.
+  - Files: _to be added_
+  - Done when: _to be added_
+- [ ] **Stage 25 · Supervisor / orchestrator-worker pattern**: Phase 16 · Lesson 05 ([Phase 16 folder](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/phases/16-multi-agent-and-swarms))
+  - Applied: a supervisor that splits work and dispatches it to worker agents, one of the three topologies named in Stage 22's lesson.
+  - Files: _to be added_
+  - Done when: _to be added_
+- [ ] **Stage 26 · Role specialization: planner, critic, executor, verifier**: Phase 16 · Lesson 08 ([Phase 16 folder](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/phases/16-multi-agent-and-swarms))
+  - Applied: agents with separate roles checking each other's work, with a human approving before anything is committed.
+  - Files: _to be added_
+  - Done when: _to be added_
+- [ ] **Stage 27 · Agent observability: Langfuse, Phoenix, Opik**: Phase 14 · Lesson 24 ([Phase 14 folder](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/phases/14-agent-engineering))
+  - Applied: traces for the multi-agent workflow, so every node, tool call and human decision can be inspected after the run.
+  - Files: _to be added_
+  - Done when: _to be added_
+
 ### Extensions (planned)
 
 - [ ] **Model profiles**: one registry entry per model (token budget, extra payload fields, response parser, text cleaners) so switching models never touches the strategy code.

@@ -94,5 +94,7 @@ class Settings:
 
     STATE_MACHINE_MAX_STEPS: int = 50
 
+    GRAPH_MIN_CONFIDENCE: float = 0.6
+
 
 settings = Settings()
