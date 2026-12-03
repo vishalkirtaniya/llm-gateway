@@ -96,5 +96,8 @@ class Settings:
 
     GRAPH_MIN_CONFIDENCE: float = 0.6
 
+    APPROVAL_MIN_REVIEW_S: float = 2.0
+    APPROVAL_STUCK_AFTER_S: float = 300.0
+
 
 settings = Settings()
