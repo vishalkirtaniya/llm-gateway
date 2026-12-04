@@ -107,5 +107,11 @@ class Settings:
     ORCH_STRAGGLER_FACTOR: float = 2.0
     ORCH_WORKER_TOKEN_CAP: int = 8000
 
+    ROLES_MAX_REVISIONS: int = 2
+    ROLES_MAX_ASKS: int = 2
+    ROLES_MAX_TIMEOUT_S: float = 2.0
+    ROLE_VERIFY_TIMEOUT_S: float = 2.0
+    ROLE_MAX_REVISIONS: int = 2
+
 
 settings = Settings()
