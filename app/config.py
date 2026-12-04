@@ -113,5 +113,23 @@ class Settings:
     ROLE_VERIFY_TIMEOUT_S: float = 2.0
     ROLE_MAX_REVISIONS: int = 2
 
+    OBS_BACKEND: str = os.getenv("OBS_BACKEND", "none")
+    OBS_SAMPLE_RATE: float = 1.0
+    OBS_MAX_ATTR_CHARS: int = 500
+    OBS_LOOP_REPEAT: int = 3
+    OBS_JSONL_PATH: Path = (
+        Path(__file__).resolve().parent.parent / ".cache" / "traces.jsonl"
+    )
+    OBS_OTLP_ENDPOINT: str = os.getenv("OBS_OTLP_ENDPOINT", "")
+    OBS_PASS_SCORE: float = 0.8
+    OBS_WARN_SCORE: float = 0.5
+    OBS_TOKEN_BUDGET: int = 2000
+    OBS_REGRESSION_DROP: float = 0.1
+    OBS_OTLP_HEADERS: str = os.getenv("OBS_OTLP_HEADERS", "")
+
+    ROLES_MAX_REVISIONS: int = 2
+    ROLES_MAX_ASKS: int = 2
+    ROLES_VERIFY_TIMEOUT_S: float = 2.0
+
 
 settings = Settings()
