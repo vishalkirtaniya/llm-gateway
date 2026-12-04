@@ -102,5 +102,10 @@ class Settings:
     ORCH_MAX_HOPS: int = 6
     ORCH_CONTEXT_BUDGET: int = 60
 
+    ORCH_MAX_WORKERS: int = 5
+    ORCH_WORKER_TIMEOUT_S: float = 30.0
+    ORCH_STRAGGLER_FACTOR: float = 2.0
+    ORCH_WORKER_TOKEN_CAP: int = 8000
+
 
 settings = Settings()

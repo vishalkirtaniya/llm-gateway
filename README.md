@@ -126,15 +126,15 @@ Week 3. The graph runtime from Stages 19 and 20 grows into multi-agent workflows
   - Applied: the agent proposes an action, a person approves it, and only then is it committed. Builds on the approval gate from Stage 22.
   - Files: _to be added_
   - Done when: _to be added_
-- [ ] **Stage 24 · Orchestration patterns**: Phase 14 · Lesson 28 ([Phase 14 folder](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/phases/14-agent-engineering))
+- [x] **Stage 24 · Orchestration patterns**: Phase 14 · Lesson 28 ([Phase 14 folder](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/phases/14-agent-engineering))
   - Applied: the common ways to arrange several agents, compared on the same task.
   - Files: _to be added_
   - Done when: _to be added_
-- [ ] **Stage 25 · Supervisor / orchestrator-worker pattern**: Phase 16 · Lesson 05 ([Phase 16 folder](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/phases/16-multi-agent-and-swarms))
+- [x] **Stage 25 · Supervisor / orchestrator-worker pattern**: Phase 16 · Lesson 05 ([Phase 16 folder](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/phases/16-multi-agent-and-swarms))
   - Applied: a supervisor that splits work and dispatches it to worker agents, one of the three topologies named in Stage 22's lesson.
   - Files: _to be added_
   - Done when: _to be added_
-- [x] **Stage 26 · Role specialization: planner, critic, executor, verifier**: Phase 16 · Lesson 08 ([Phase 16 folder](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/phases/16-multi-agent-and-swarms))
+- [ ] **Stage 26 · Role specialization: planner, critic, executor, verifier**: Phase 16 · Lesson 08 ([Phase 16 folder](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/phases/16-multi-agent-and-swarms))
   - Applied: agents with separate roles checking each other's work, with a human approving before anything is committed.
   - Files: _to be added_
   - Done when: _to be added_
