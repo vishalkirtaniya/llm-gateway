@@ -99,5 +99,8 @@ class Settings:
     APPROVAL_MIN_REVIEW_S: float = 2.0
     APPROVAL_STUCK_AFTER_S: float = 300.0
 
+    ORCH_MAX_HOPS: int = 6
+    ORCH_CONTEXT_BUDGET: int = 60
+
 
 settings = Settings()
