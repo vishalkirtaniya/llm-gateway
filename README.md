@@ -134,11 +134,11 @@ Week 3. The graph runtime from Stages 19 and 20 grows into multi-agent workflows
   - Applied: a supervisor that splits work and dispatches it to worker agents, one of the three topologies named in Stage 22's lesson.
   - Files: _to be added_
   - Done when: _to be added_
-- [ ] **Stage 26 · Role specialization: planner, critic, executor, verifier**: Phase 16 · Lesson 08 ([Phase 16 folder](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/phases/16-multi-agent-and-swarms))
+- [x] **Stage 26 · Role specialization: planner, critic, executor, verifier**: Phase 16 · Lesson 08 ([Phase 16 folder](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/phases/16-multi-agent-and-swarms))
   - Applied: agents with separate roles checking each other's work, with a human approving before anything is committed.
   - Files: _to be added_
   - Done when: _to be added_
-- [ ] **Stage 27 · Agent observability: Langfuse, Phoenix, Opik**: Phase 14 · Lesson 24 ([Phase 14 folder](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/phases/14-agent-engineering))
+- [x] **Stage 27 · Agent observability: Langfuse, Phoenix, Opik**: Phase 14 · Lesson 24 ([Phase 14 folder](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/phases/14-agent-engineering))
   - Applied: traces for the multi-agent workflow, so every node, tool call and human decision can be inspected after the run.
   - Files: _to be added_
   - Done when: _to be added_
