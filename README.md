@@ -157,10 +157,10 @@ Week 4. Retrieval-augmented generation from the ground up: the pipeline, then ch
   - Files: `app/rag/chunking.py`, `tests/test_chunking.py` (also extends `app/rag/pipeline.py` with an optional `chunker`, parent chunks and a query `kind`)
   - Done when: `tests/test_chunking.py` passes: recursive never exceeds its size (even for one giant word), sentence splitting survives abbreviations and decimals, a parent is returned once however many children match, a failed contextual call is counted and keeps the plain chunk, and the comparison shows fixed-size cuts losing an answer that boundary-aware chunkers keep.
 
-- [ ] **Stage 30 · Embedding models deep dive**: Phase 5 · Lesson 22
-  - Applied: choosing and comparing embedding models behind the Stage 28 embedder interface.
-  - Files: _to be added_
-  - Done when: _to be added_
+- [x] **Stage 30 · Embedding models deep dive**: Phase 5 · Lesson 22
+  - Applied: dense, sparse and multi-vector (MaxSim) retrieval with RRF, weighted and tiered fusion; Matryoshka truncation (re-normalized, refused below 64 dimensions without validation) and int8 quantization with the damage measured; query/document prefixes; `probe()` to measure your own OpenRouter model (dimension, unit length, determinism, latency tail, how truncation changes neighbours); a model-card table and `pick_model()` that follows the lesson's decision table and its refusals; recall@k, MRR and nDCG@10 per mode. Also adds a clear dimension-mismatch error to the Stage 28 vector store.
+  - Files: `app/rag/embedding_models.py`, `tests/test_embedding_models.py`
+  - Done when: `tests/test_embedding_models.py` passes: truncation re-normalizes, a non-Matryoshka embedder visibly degrades when cut, int8 keeps the top results, RRF rewards agreement between systems, probe flags a model that is not unit length or not deterministic, switching embedding models without re-indexing is caught, and the picker refuses ColBERT under 10k passages and truncation below 64 dimensions.
 
 - [ ] **Stage 31 · Chunking strategies, compared**: Phase 19 · Lesson 64
   - Applied: the chunking strategies measured head to head on retrieval quality.

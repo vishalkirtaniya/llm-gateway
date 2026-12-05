@@ -193,6 +193,12 @@ class VectorStore:
     def search(self, query: np.ndarray, k: int, min_score: float) -> List[Hit]:
         if not self.chunks or self.matrix.shape[1] == 0 or not query.any():
             return []
+        if (
+            query.shape[0] != self.matrix.shape[1]
+        ):  # e.g. the embedding model changed but the index was not rebuilt
+            raise ValueError(
+                f"query has {query.shape[0]} dimensions but the index has {self.matrix.shape[1]}: re-index after changing the embedding model or its dimension"
+            )
         scores = self.matrix @ query
         best = np.argsort(scores)[::-1][:k]
         return [
