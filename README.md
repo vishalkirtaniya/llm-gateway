@@ -123,39 +123,39 @@ Week 3. The graph runtime from Stages 19 and 20 grows into multi-agent workflows
   - Files: `app/frameworks/graph_support.py`, `tests/test_graph_support.py`
   - Done when: `tests/test_graph_support.py` passes with the LangGraph checks running (not skipped), both engines give the same answers on all five scenarios, a run stopped after two nodes resumes from its checkpoint with the same answer, and `python -m app.frameworks.graph_support --bench` numbers are in the evidence log.
 - [x] **Stage 23 · Human-in-the-loop: propose, then commit**: Phase 15 · Lesson 15 ([Phase 15 folder](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/phases/15-autonomous-systems))
-  - Applied: the agent proposes an action, a person approves it, and only then is it committed. Builds on the approval gate from Stage 22.
-  - Files: _to be added_
-  - Done when: _to be added_
+  - Applied: the durable replacement for Stage 9's yes/no `confirm` hook. A gate turns every consequential tool call into a saved proposal (idempotency key, intent, lineage, permissions, blast radius, rollback plan); a reviewer must have been shown it, must stay on it for a minimum time, and must answer a challenge-and-response checklist as a different identity from the agent; commit is claimed atomically so it runs at most once, then verified by reading the target back, with rollback or an alert when the effect is missing. A crash between "ran" and "recorded" is recovered by verifying first, never by re-running. A Stage 19 graph waits in its checkpoint while the approval arrives later from another process. Adds `APPROVAL_MIN_REVIEW_S` and `APPROVAL_STUCK_AFTER_S` to `app/config.py`.
+  - Files: `app/frameworks/propose_commit.py`, `tests/test_propose_commit.py`
+  - Done when: `tests/test_propose_commit.py` passes: a retry never re-executes, two simultaneous commits execute once, every rubber-stamp path is refused, a crashed commit is recovered without a second effect, and an approval that arrives after a restart still commits.
 - [x] **Stage 24 · Orchestration patterns**: Phase 14 · Lesson 28 ([Phase 14 folder](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/phases/14-agent-engineering))
-  - Applied: the common ways to arrange several agents, compared on the same task.
-  - Files: _to be added_
-  - Done when: _to be added_
+  - Applied: supervisor, swarm, hierarchical and debate run on the same task and measured (ops, handoffs, coordinator context); a supervisor built as Stage 9 tool calls on the Stage 11 loop; a `pick_topology` checklist that starts from "one agent is enough".
+  - Files: `app/frameworks/topologies.py`, `tests/test_topologies.py`
+  - Done when: `tests/test_topologies.py` passes: all topologies route the same task to the same specialists, the cost table shows swarm cheapest and hierarchical most expensive but lightest per coordinator, an orphan task is stopped by the hop limit or bounce guard, and a flat supervisor visibly loses specialists that do not fit its context.
 - [x] **Stage 25 · Supervisor / orchestrator-worker pattern**: Phase 16 · Lesson 05 ([Phase 16 folder](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/phases/16-multi-agent-and-swarms))
-  - Applied: a supervisor that splits work and dispatches it to worker agents, one of the three topologies named in Stage 22's lesson.
-  - Files: _to be added_
-  - Done when: _to be added_
+  - Applied: a lead that scales effort to the query, plans scoped sub-questions, runs fresh-context workers in parallel (hard timeout, straggler kill at 2x median, token cap, one narrower retry) and synthesizes from short answers only, surfacing disagreements and missing workers; workers are injected so scripted and LLM-backed ones share the lead.
+  - Files: `app/frameworks/orchestrator.py`, `tests/test_orchestrator.py`
+  - Done when: `tests/test_orchestrator.py` passes: parallel wall-clock beats the sequential estimate, the lead reads a fraction of what the workers read, conflicting claims are shown rather than picked, failed/slow/over-budget workers are reported and the rest still answer, and a hallucinated plan falls back to a safe one.
 - [x] **Stage 26 · Role specialization: planner, critic, executor, verifier**: Phase 16 · Lesson 08 ([Phase 16 folder](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/phases/16-multi-agent-and-swarms))
-  - Applied: agents with separate roles checking each other's work, with a human approving before anything is committed.
-  - Files: _to be added_
-  - Done when: _to be added_
+  - Applied: planner / executor / critic / verifier with frozen I/O schemas; the builder refuses a roster with no deterministic check; generated code is AST-screened and run in an isolated subprocess with a timeout; the executor asks the planner instead of inventing details; a capped critic/verifier revision loop escalates to a human.
+  - Files: `app/frameworks/roles.py`, `tests/test_roles.py`
+  - Done when: `tests/test_roles.py` passes: the critic approves plausible wrong code and the verifier blocks it with evidence, an all-LLM roster is refused, feedback fixes a learning executor, a guessing executor is caught, an unanswerable question escalates, and infinite loops or imports in generated code never hurt the host.
 - [x] **Stage 27 · Agent observability: Langfuse, Phoenix, Opik**: Phase 14 · Lesson 24 ([Phase 14 folder](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/phases/14-agent-engineering))
-  - Applied: traces for the multi-agent workflow, so every node, tool call and human decision can be inspected after the run.
-  - Files: _to be added_
-  - Done when: _to be added_
+  - Applied: one vendor-neutral span tree (agent run -> llm / tool / retriever, OpenTelemetry `gen_ai.*` attributes) with cost, redaction, a log-time PII guardrail, sampling that never drops errors and loop detection; then the evaluation layer on top: sessions, a rule judge and a tool-grounded LLM judge (UNJUDGED instead of a fake zero), a dashboard (failure rate, top failure reasons, score distribution, latency), prompt-version regression, behaviour drift, RAG relevancy, and a Langfuse / Phoenix / Opik picker. The backend is one setting.
+  - Files: `app/frameworks/observability.py`, `app/frameworks/obs_eval.py`, `tests/test_observability.py`, `tests/test_obs_eval.py`
+  - Done when: both test files pass: spans nest across asyncio tasks, secrets are redacted and the trip is recorded, a broken backend never breaks the agent, failures are counted by reason, a worse prompt version is flagged, a judge that cannot judge is excluded from the mean rather than scored 0, and a new behaviour shape is reported as drift.
 
 ### RAG Foundations
 
-Week 4. Retrieval-augmented generation from the ground up: the pipeline, then chunking, embedding models and information retrieval, each compared on the same documents. Stage 28 is built; Stages 29 to 32 are planned, and their Applied, Files and Done-when lines get filled in as each lesson is finished. Stage 8 wires retrieval into `/v1/ask`; this track builds and measures the pipeline itself.
+Week 4. Retrieval-augmented generation from the ground up: the pipeline, then chunking, embedding models and information retrieval, each compared on the same documents. Stages 28 and 29 are built; Stages 30 to 32 are planned, and their Applied, Files and Done-when lines get filled in as each lesson is finished. Stage 8 wires retrieval into `/v1/ask`; this track builds and measures the pipeline itself.
 
 - [x] **Stage 28 · RAG: retrieval-augmented generation**: Phase 11 · Lesson 06 ([Phase 11 folder](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/phases/11-llm-engineering/06-rag))
   - Applied: chunk (with source and position), embed (offline TF-IDF or your OpenRouter model), store, retrieve above a minimum score, augment (token budget, numbered sources, context marked as data), generate with citations, and abstain without calling the model when nothing relevant is found. Also: live document update/remove, follow-up questions made self-contained, last-3-exchange history, optional Stage 27 tracing, and an evaluation kit (recall@k, precision@k, MRR, abstention rate, faithfulness, chunk-size sweep).
   - Files: `app/rag/pipeline.py`, `tests/test_rag.py`
   - Done when: `tests/test_rag.py` passes: the right document ranks first for each sample question, off-topic questions abstain without a model call, answers cite real sources, an updated document is live at once, injected text stays inside the context block, API embedding batches never drop a text, and TF-IDF is shown to beat bag-of-words.
 
-- [ ] **Stage 29 · Chunking strategies for RAG**: Phase 5 · Lesson 23
-  - Applied: the chunking algorithms and when each wins, plugged into the Stage 28 pipeline.
-  - Files: _to be added_
-  - Done when: _to be added_
+- [x] **Stage 29 · Chunking strategies for RAG**: Phase 5 · Lesson 23
+  - Applied: fixed, recursive, sentence-window, semantic, parent-document, turn-level and whole-document chunkers behind one `(text, source) -> chunks` interface that plugs into the Stage 28 `RAG`; a size guard (no crumbs, no walls, never across two documents); contextual retrieval with call/failure cost accounting; the late-chunking pooling step; a harness that measures every strategy on your own documents (recall@k and MRR overall and per query type) plus an overlap ablation; and the lesson's decision table as `recommend()`, which refuses overlap above 20% without an ablation.
+  - Files: `app/rag/chunking.py`, `tests/test_chunking.py` (also extends `app/rag/pipeline.py` with an optional `chunker`, parent chunks and a query `kind`)
+  - Done when: `tests/test_chunking.py` passes: recursive never exceeds its size (even for one giant word), sentence splitting survives abbreviations and decimals, a parent is returned once however many children match, a failed contextual call is counted and keeps the plain chunk, and the comparison shows fixed-size cuts losing an answer that boundary-aware chunkers keep.
 
 - [ ] **Stage 30 · Embedding models deep dive**: Phase 5 · Lesson 22
   - Applied: choosing and comparing embedding models behind the Stage 28 embedder interface.
@@ -274,8 +274,6 @@ llm-gateway/
 │   │   ├── embeddings.py    # chunking, embeddings, cosine search
 │   │   └── context.py       # token budget, reordering, history
 ├── data/knowledge/          # text files used for retrieval
-│   └── frameworks/          # Stages 16-21: framework tradeoffs, LangGraph, LangChain Academy
-│       └── picker.py        # decision tree: which framework fits which problem shape
 ├── tests/
 │   ├── test_tools.py
 │   ├── test_agents.py

@@ -10,12 +10,13 @@ The whole pattern in one file, with every step swappable:
     generate   extractive (offline) or LLM; cites sources; abstains when nothing relevant was found
     evaluate   recall@k, precision@k, MRR, abstention rate, faithfulness, chunk-size sweep
 
-Run:  python -m app.rag.pipeline          (offline, no API key needed)
+Run:  python -m app.rag.rag_pipeline          (offline, no API key needed)
 """
 
 from __future__ import annotations
 
 import asyncio
+import inspect
 import math
 import re
 import sys
@@ -48,9 +49,17 @@ def tokens(text: str) -> List[str]:
 
 @dataclass(frozen=True)
 class Chunk:
-    text: str
+    text: str  # what gets embedded and searched
     source: str
     position: int  # index of the chunk inside its document
+    parent: Optional[str] = (
+        None  # parent-document chunking: search the small chunk, show this larger one
+    )
+
+    @property
+    def shown(self) -> str:
+        """What the model and the reader see: the parent when the chunk is only a search handle."""
+        return self.parent or self.text
 
 
 def chunk_document(text: str, source: str, size: int, overlap: int) -> List[Chunk]:
@@ -200,13 +209,13 @@ def select_context(
     hits: List[Hit], max_tokens: int, reorder: bool = False
 ) -> List[Hit]:
     """Keep the best chunks that fit the token budget (Stage 7), optionally best-first/best-last."""
-    texts, scores = [h.chunk.text for h in hits], [h.score for h in hits]
+    texts, scores = [h.chunk.shown for h in hits], [h.score for h in hits]
     kept_texts, _ = fit_to_budget(texts, scores, max_tokens)
     remaining = Counter(kept_texts)
     kept = []
     for h in hits:
-        if remaining[h.chunk.text] > 0:
-            remaining[h.chunk.text] -= 1
+        if remaining[h.chunk.shown] > 0:
+            remaining[h.chunk.shown] -= 1
             kept.append(h)
     return reorder_lost_in_middle(kept, [h.score for h in kept]) if reorder else kept
 
@@ -230,7 +239,7 @@ def build_rag_prompt(
     question: str, ctx: List[Hit], history: Optional[History] = None
 ) -> str:
     blocks = "\n\n".join(
-        f"[{i}] ({h.chunk.source} #{h.chunk.position})\n{h.chunk.text}"
+        f"[{i}] ({h.chunk.source} #{h.chunk.position})\n{h.chunk.shown}"
         for i, h in enumerate(ctx, 1)
     )
     past = trim_history(history)
@@ -270,7 +279,7 @@ async def extractive_generator(question: str, ctx: List[Hit], prompt: str) -> st
     want = set(tokens(question)) - STOP
     best, best_score, best_n = "", 0, 0
     for n, hit in enumerate(ctx, 1):
-        for sentence in re.split(r"(?<=[.!?])\s+", hit.chunk.text):
+        for sentence in re.split(r"(?<=[.!?])\s+", hit.chunk.shown):
             sentence = sentence.strip()
             if len(sentence) < 10:
                 continue
@@ -317,6 +326,7 @@ class RAG:
         context_tokens: Optional[int] = None,
         reorder: bool = False,
         tracer: Any = None,
+        chunker: Optional[Callable[[str, str], Any]] = None,
     ):
         self.embedder = embedder or TfidfEmbedder()
         self.generator = generator or extractive_generator
@@ -326,16 +336,25 @@ class RAG:
         self.min_score = settings.MIN_SCORE if min_score is None else min_score
         self.context_tokens = context_tokens or settings.MAX_CONTEXT_TOKENS
         self.reorder, self.tracer = reorder, tracer
+        self.chunker = chunker  # (text, source) -> chunks, sync or async; default is the word chunker
+        self._has_parents = False
         self.docs: Dict[str, str] = {}
         self.store = VectorStore()
 
     # indexing (offline phase)
     async def _rebuild(self) -> int:
-        chunks = [
-            c
-            for src, text in self.docs.items()
-            for c in chunk_document(text, src, self.chunk_size, self.overlap)
-        ]
+        chunks: List[Chunk] = []
+        for (
+            src,
+            text,
+        ) in self.docs.items():  # per document: a chunk never spans two documents
+            made = (
+                self.chunker(text, src)
+                if self.chunker
+                else chunk_document(text, src, self.chunk_size, self.overlap)
+            )
+            chunks.extend(await made if inspect.isawaitable(made) else made)
+        self._has_parents = any(c.parent for c in chunks)
         texts = [c.text for c in chunks]
         await self.embedder.fit(texts)
         matrix = (
@@ -364,7 +383,22 @@ class RAG:
         self, question: str, history: Optional[History] = None, k: Optional[int] = None
     ) -> List[Hit]:
         query = await self.embedder.embed_query(contextualize(question, history))
-        return self.store.search(query, k or self.top_k, self.min_score)
+        want = k or self.top_k
+        hits = self.store.search(
+            query, want * 3 if self._has_parents else want, self.min_score
+        )
+        if not self._has_parents:
+            return hits
+        seen, unique = (
+            set(),
+            [],
+        )  # several children of one parent would waste context: keep the best
+        for h in hits:
+            key = (h.chunk.source, h.chunk.parent or h.chunk.text)
+            if key not in seen:
+                seen.add(key)
+                unique.append(h)
+        return unique[:want]
 
     async def ask(self, question: str, history: Optional[History] = None) -> RagAnswer:
         if self.tracer is None:
@@ -383,7 +417,7 @@ class RAG:
 
             with tracer.span("rag.retrieve", "retriever") as span:
                 hits = await self.retrieve(question, history)
-                record_retrieval(span, question, [h.chunk.text for h in hits])
+                record_retrieval(span, question, [h.chunk.shown for h in hits])
         else:
             hits = await self.retrieve(question, history)
         if not hits:  # nothing relevant: do not call the model, do not let it improvise
@@ -406,7 +440,7 @@ class RAG:
             sources,
             prompt,
             answer.strip().startswith(ABSTAIN[:20]),
-            sum(count_tokens(h.chunk.text) for h in ctx),
+            sum(count_tokens(h.chunk.shown) for h in ctx),
         )
 
 
@@ -418,10 +452,11 @@ class EvalCase:
     question: str
     answer_contains: str  # a chunk is relevant if it contains this text...
     source: Optional[str] = None  # ...and (optionally) comes from this document
+    kind: str = "factoid"  # factoid | analytical | multi_hop: chunking winners differ by query type
 
 
 def is_relevant(hit: Hit, case: EvalCase) -> bool:
-    ok = case.answer_contains.casefold() in hit.chunk.text.casefold()
+    ok = case.answer_contains.casefold() in hit.chunk.shown.casefold()
     return ok and (case.source is None or hit.chunk.source == case.source)
 
 
@@ -466,7 +501,7 @@ def faithfulness(answer: str, ctx: List[Hit]) -> float:
     words = [w for w in tokens(_CITE.sub("", answer)) if w not in STOP]
     if not words:
         return 0.0
-    seen = set(tokens(" ".join(h.chunk.text for h in ctx)))
+    seen = set(tokens(" ".join(h.chunk.shown for h in ctx)))
     return round(sum(w in seen for w in words) / len(words), 4)
 
 
