@@ -143,6 +143,35 @@ Week 3. The graph runtime from Stages 19 and 20 grows into multi-agent workflows
   - Files: _to be added_
   - Done when: _to be added_
 
+### RAG Foundations
+
+Week 4. Retrieval-augmented generation from the ground up: the pipeline, then chunking, embedding models and information retrieval, each compared on the same documents. Stage 28 is built; Stages 29 to 32 are planned, and their Applied, Files and Done-when lines get filled in as each lesson is finished. Stage 8 wires retrieval into `/v1/ask`; this track builds and measures the pipeline itself.
+
+- [ ] **Stage 28 · RAG: retrieval-augmented generation**: Phase 11 · Lesson 06 ([Phase 11 folder](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/phases/11-llm-engineering/06-rag))
+  - Applied: chunk (with source and position), embed (offline TF-IDF or your OpenRouter model), store, retrieve above a minimum score, augment (token budget, numbered sources, context marked as data), generate with citations, and abstain without calling the model when nothing relevant is found. Also: live document update/remove, follow-up questions made self-contained, last-3-exchange history, optional Stage 27 tracing, and an evaluation kit (recall@k, precision@k, MRR, abstention rate, faithfulness, chunk-size sweep).
+  - Files: `app/rag/pipeline.py`, `tests/test_rag.py`
+  - Done when: `tests/test_rag.py` passes: the right document ranks first for each sample question, off-topic questions abstain without a model call, answers cite real sources, an updated document is live at once, injected text stays inside the context block, API embedding batches never drop a text, and TF-IDF is shown to beat bag-of-words.
+
+- [ ] **Stage 29 · Chunking strategies for RAG**: Phase 5 · Lesson 23
+  - Applied: the chunking algorithms and when each wins, plugged into the Stage 28 pipeline.
+  - Files: _to be added_
+  - Done when: _to be added_
+
+- [ ] **Stage 30 · Embedding models deep dive**: Phase 5 · Lesson 22
+  - Applied: choosing and comparing embedding models behind the Stage 28 embedder interface.
+  - Files: _to be added_
+  - Done when: _to be added_
+
+- [ ] **Stage 31 · Chunking strategies, compared**: Phase 19 · Lesson 64
+  - Applied: the chunking strategies measured head to head on retrieval quality.
+  - Files: _to be added_
+  - Done when: _to be added_
+
+- [ ] **Stage 32 · Information retrieval and search**: Phase 5 · Lesson 14
+  - Applied: keyword and ranking methods (such as BM25) next to vector search.
+  - Files: _to be added_
+  - Done when: _to be added_
+
 ### Extensions (planned)
 
 - [ ] **Model profiles**: one registry entry per model (token budget, extra payload fields, response parser, text cleaners) so switching models never touches the strategy code.
