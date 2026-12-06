@@ -167,7 +167,7 @@ Week 4. Retrieval-augmented generation from the ground up: the pipeline, then ch
   - Files: `app/rag/chunking.py`, `tests/test_chunking.py` (also extends `app/rag/pipeline.py` with an optional `chunker`, parent chunks and a query `kind`)
   - Done when: `tests/test_chunking.py` passes: recursive never exceeds its size (even for one giant word), sentence splitting survives abbreviations and decimals, a parent is returned once however many children match, a failed contextual call is counted and keeps the plain chunk, and the comparison shows fixed-size cuts losing an answer that boundary-aware chunkers keep.
 
-- [ ] **Stage 32 · Information retrieval and search**: Phase 5 · Lesson 14
+- [x] **Stage 32 · Information retrieval and search**: Phase 5 · Lesson 14
   - Applied: keyword and ranking methods (such as BM25) next to vector search.
   - Files: _to be added_
   - Done when: _to be added_
