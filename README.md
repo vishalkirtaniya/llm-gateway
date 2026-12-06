@@ -162,10 +162,10 @@ Week 4. Retrieval-augmented generation from the ground up: the pipeline, then ch
   - Files: `app/rag/embedding_models.py`, `tests/test_embedding_models.py`
   - Done when: `tests/test_embedding_models.py` passes: truncation re-normalizes, a non-Matryoshka embedder visibly degrades when cut, int8 keeps the top results, RRF rewards agreement between systems, probe flags a model that is not unit length or not deterministic, switching embedding models without re-indexing is caught, and the picker refuses ColBERT under 10k passages and truncation below 64 dimensions.
 
-- [ ] **Stage 31 · Chunking strategies, compared**: Phase 19 · Lesson 64
-  - Applied: the chunking strategies measured head to head on retrieval quality.
-  - Files: _to be added_
-  - Done when: _to be added_
+- [x] **Stage 31 · Chunking strategies, compared**: Phase 19 · Lesson 64
+  - Applied: fixed, recursive, sentence-window, semantic, parent-document, turn-level and whole-document chunkers behind one `(text, source) -> chunks` interface that plugs into the Stage 28 `RAG`; a size guard (no crumbs, no walls, never across two documents); contextual retrieval with call/failure cost accounting; the late-chunking pooling step; a harness that measures every strategy on your own documents (recall@k and MRR overall and per query type) plus an overlap ablation; and the lesson's decision table as `recommend()`, which refuses overlap above 20% without an ablation.
+  - Files: `app/rag/chunking.py`, `tests/test_chunking.py` (also extends `app/rag/pipeline.py` with an optional `chunker`, parent chunks and a query `kind`)
+  - Done when: `tests/test_chunking.py` passes: recursive never exceeds its size (even for one giant word), sentence splitting survives abbreviations and decimals, a parent is returned once however many children match, a failed contextual call is counted and keeps the plain chunk, and the comparison shows fixed-size cuts losing an answer that boundary-aware chunkers keep.
 
 - [ ] **Stage 32 · Information retrieval and search**: Phase 5 · Lesson 14
   - Applied: keyword and ranking methods (such as BM25) next to vector search.
