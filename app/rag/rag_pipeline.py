@@ -10,7 +10,7 @@ The whole pattern in one file, with every step swappable:
     generate   extractive (offline) or LLM; cites sources; abstains when nothing relevant was found
     evaluate   recall@k, precision@k, MRR, abstention rate, faithfulness, chunk-size sweep
 
-Run:  python -m app.rag.rag_pipeline          (offline, no API key needed)
+Run:  python -m app.rag.pipeline          (offline, no API key needed)
 """
 
 from __future__ import annotations
@@ -333,6 +333,7 @@ class RAG:
         reorder: bool = False,
         tracer: Any = None,
         chunker: Optional[Callable[[str, str], Any]] = None,
+        retriever: Optional[Callable[[str, int], Awaitable[List[Hit]]]] = None,
     ):
         self.embedder = embedder or TfidfEmbedder()
         self.generator = generator or extractive_generator
@@ -342,6 +343,7 @@ class RAG:
         self.min_score = settings.MIN_SCORE if min_score is None else min_score
         self.context_tokens = context_tokens or settings.MAX_CONTEXT_TOKENS
         self.reorder, self.tracer = reorder, tracer
+        self.retriever = retriever  # Stage 32: async (question_text, k) -> hits; replaces the vector-only search
         self.chunker = chunker  # (text, source) -> chunks, sync or async; default is the word chunker
         self._has_parents = False
         self.docs: Dict[str, str] = {}
@@ -388,11 +390,15 @@ class RAG:
     async def retrieve(
         self, question: str, history: Optional[History] = None, k: Optional[int] = None
     ) -> List[Hit]:
-        query = await self.embedder.embed_query(contextualize(question, history))
+        text = contextualize(question, history)
         want = k or self.top_k
-        hits = self.store.search(
-            query, want * 3 if self._has_parents else want, self.min_score
-        )
+        if self.retriever is not None:
+            hits = await self.retriever(text, want * 3 if self._has_parents else want)
+        else:
+            query = await self.embedder.embed_query(text)
+            hits = self.store.search(
+                query, want * 3 if self._has_parents else want, self.min_score
+            )
         if not self._has_parents:
             return hits
         seen, unique = (
