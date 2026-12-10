@@ -172,6 +172,45 @@ Week 4. Retrieval-augmented generation from the ground up: the pipeline, then ch
   - Files: _to be added_
   - Done when: _to be added_
 
+  ### Advanced RAG and Evaluation
+
+Week 5. Improve retrieval quality and build a measurable end-to-end RAG system. The focus moves from implementing individual retrieval techniques to understanding how they work together, where they fail, and how to evaluate their impact. Stage 33 is built; Stages 34 to 39 extend the existing Stage 28 RAG pipeline and Stages 29 to 32 retrieval components.
+
+- [ ] **Stage 33 · Advanced RAG**: Phase 11 · Lesson 07
+  - Applied: metadata filtering before ranking, multi-query / step-back / HyDE query transforms fused by rank, and a claim-level faithfulness check that verifies numbers. Reuses Stage 32 (BM25, fusion, reranking) and Stage 29 (parent-child).
+  - Files: `app/rag/advanced_rag.py`, `tests/test_advanced_rag.py`
+  - Done when: `uv run pytest` passes.
+
+- [ ] **Stage 34 · Hybrid retrieval: BM25 + dense embeddings**: Phase 19 · Lesson 65
+  - Applied: combine sparse BM25 retrieval with dense vector similarity search; normalize and fuse rankings using Reciprocal Rank Fusion (RRF) and weighted fusion; compare sparse-only, dense-only, and hybrid retrieval on the same evaluation queries. Measure recall@k, MRR, and nDCG@10 to understand which search method contributes the most.
+  - Files: `app/rag/hybrid.py`, `tests/test_hybrid.py`
+  - Done when: hybrid retrieval outperforms or complements the individual retrieval methods on the evaluation set, RRF handles documents missing from either result list, duplicate results are merged correctly, and all retrieval modes return consistent source metadata.
+
+- [ ] **Stage 35 · Cross-encoder reranker**: Phase 19 · Lesson 66
+  - Applied: implement a two-stage retrieval pipeline: retrieve a larger candidate set using Stage 34, then score query-document pairs using a cross-encoder and rerank the candidates. Compare bi-encoder similarity against cross-encoder relevance scores; measure the effect of candidate pool size, reranking latency, and top-k selection. Keep the reranker optional so the pipeline can fall back to the original ranking.
+  - Files: `app/rag/reranker.py`, `tests/test_reranker.py`
+  - Done when: a relevant document ranked lower by initial retrieval moves above less relevant candidates after reranking, document IDs and metadata remain intact, candidate limits are respected, and disabling the reranker preserves the original retrieval order.
+
+- [ ] **Stage 36 · Query rewriting: HyDE, multi-query, decomposition**: Phase 19 · Lesson 67
+  - Applied: implement three query transformation strategies: HyDE generates a hypothetical answer document for embedding-based retrieval; multi-query generates alternative search queries and fuses their results; query decomposition breaks complex questions into smaller independently searchable questions. Preserve the original query, deduplicate retrieved documents, and compare transformed versus original retrieval using recall@k and MRR. Add call limits and fallback behaviour when query generation fails.
+  - Files: `app/rag/query_rewriting.py`, `tests/test_query_rewriting.py`
+  - Done when: multi-query retrieves relevant documents missed by the original query, HyDE improves retrieval on suitable questions, decomposition handles multi-part questions, duplicate documents are removed, and a failed transformation falls back to the original query without breaking the pipeline.
+
+- [ ] **Stage 37 · RAG evaluation**: Phase 19 · Lesson 68
+  - Applied: build a repeatable retrieval and generation evaluation harness using a fixed question set with expected answers and relevant document IDs. Measure precision@k, recall@k, MRR, and nDCG@10 for retrieval; evaluate faithfulness, answer relevance, and context relevance for generated answers. Compare chunking, embedding, hybrid retrieval, reranking, and query rewriting configurations. Store per-query results and aggregate metrics so regressions are visible.
+  - Files: `app/rag/evaluation.py`, `tests/test_rag_evaluation.py`, `data/evaluation/`
+  - Done when: every retrieval metric matches hand-calculated test cases, evaluation runs against a fixed dataset, results are reproducible, per-query failures can be inspected, and changing retrieval configurations produces a comparable metrics report.
+
+- [ ] **Stage 38 · End-to-end RAG system**: Phase 19 · Lesson 69
+  - Applied: integrate the individual components into one configurable RAG pipeline: document ingestion, chunking, embedding, hybrid retrieval, metadata filtering, reranking, query transformation, context construction, generation, and source attribution. Add configurable retrieval and reranking limits, token budgets, timeouts, and fallbacks. Expose intermediate retrieval results and evaluation metrics so the entire pipeline can be debugged and benchmarked.
+  - Files: `app/rag/system.py`, `tests/test_rag_system.py`
+  - Done when: the complete pipeline answers questions using retrieved evidence, returns correctly attributed sources, handles irrelevant questions through abstention, survives optional component failures through fallbacks, and passes integration tests using the existing evaluation dataset.
+
+- [ ] **Stage 39 · LLM evaluation: RAGAS, DeepEval, G-Eval**: Phase 5 · Lesson 27
+  - Applied: integrate and compare three evaluation approaches: RAGAS for reference-free RAG metrics, DeepEval for test-driven LLM evaluation, and G-Eval for rubric-based model judging. Evaluate faithfulness, answer relevancy, contextual precision, contextual recall, and correctness where reference answers are available. Build a common evaluation interface so different frameworks can run against the same RAG outputs; record judge model, prompts, scores, execution time, and evaluation failures. Compare automated judge scores against a small manually reviewed dataset.
+  - Files: `app/rag/evaluators.py`, `tests/test_rag_evaluators.py`, `data/evaluation/`
+  - Done when: each evaluator runs against the same test cases, scores are normalized into a common report format, evaluator failures are reported as unjudged rather than zero, and automated evaluation results can be compared with manually reviewed examples.
+
 ### Extensions (planned)
 
 - [ ] **Model profiles**: one registry entry per model (token budget, extra payload fields, response parser, text cleaners) so switching models never touches the strategy code.
