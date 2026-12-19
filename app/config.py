@@ -132,7 +132,7 @@ class Settings:
     ROLES_VERIFY_TIMEOUT_S: float = 2.0
 
     # Stage 32: hybrid retrieval
-    BM25_K1: float = 1.2
+    BM25_K1: float = 1.5
     BM25_B: float = 0.75
     RETRIEVAL_POOL: int = 30
     RERANK_K: int = 3

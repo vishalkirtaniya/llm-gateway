@@ -181,9 +181,9 @@ Week 5. Improve retrieval quality and build a measurable end-to-end RAG system. 
   - Files: `app/rag/advanced_rag.py`, `tests/test_advanced_rag.py`
   - Done when: `uv run pytest` passes.
 
-- [ ] **Stage 34 · Hybrid retrieval: BM25 + dense embeddings**: Phase 19 · Lesson 65
+- [x] **Stage 34 · Hybrid retrieval: BM25 + dense embeddings**: Phase 19 · Lesson 65
   - Applied: combine sparse BM25 retrieval with dense vector similarity search; normalize and fuse rankings using Reciprocal Rank Fusion (RRF) and weighted fusion; compare sparse-only, dense-only, and hybrid retrieval on the same evaluation queries. Measure recall@k, MRR, and nDCG@10 to understand which search method contributes the most.
-  - Files: `app/rag/hybrid.py`, `tests/test_hybrid.py`
+  - Files: `app/rag/hybrid_fusion.py`, `tests/test_hybrid_fusion.py`, `tests/conftest.py`
   - Done when: hybrid retrieval outperforms or complements the individual retrieval methods on the evaluation set, RRF handles documents missing from either result list, duplicate results are merged correctly, and all retrieval modes return consistent source metadata.
 
 - [ ] **Stage 35 · Cross-encoder reranker**: Phase 19 · Lesson 66

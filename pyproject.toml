@@ -30,5 +30,5 @@ dev = [
 ]
 
 [tool.pytest.ini_options]
-testpaths = ["tests/test_advanced_rag.py", "tests/test_legacy_scripts.py"]
+testpaths = ["tests"]
 pythonpath = ["."]
