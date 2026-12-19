@@ -186,9 +186,9 @@ Week 5. Improve retrieval quality and build a measurable end-to-end RAG system. 
   - Files: `app/rag/hybrid_fusion.py`, `tests/test_hybrid_fusion.py`, `tests/conftest.py`
   - Done when: hybrid retrieval outperforms or complements the individual retrieval methods on the evaluation set, RRF handles documents missing from either result list, duplicate results are merged correctly, and all retrieval modes return consistent source metadata.
 
-- [ ] **Stage 35 · Cross-encoder reranker**: Phase 19 · Lesson 66
+- [x] **Stage 35 · Cross-encoder reranker**: Phase 19 · Lesson 66
   - Applied: implement a two-stage retrieval pipeline: retrieve a larger candidate set using Stage 34, then score query-document pairs using a cross-encoder and rerank the candidates. Compare bi-encoder similarity against cross-encoder relevance scores; measure the effect of candidate pool size, reranking latency, and top-k selection. Keep the reranker optional so the pipeline can fall back to the original ranking.
-  - Files: `app/rag/reranker.py`, `tests/test_reranker.py`
+  - Files: `app/rag/cross_encoder.py`, `tests/test_cross_encoder.py`
   - Done when: a relevant document ranked lower by initial retrieval moves above less relevant candidates after reranking, document IDs and metadata remain intact, candidate limits are respected, and disabling the reranker preserves the original retrieval order.
 
 - [ ] **Stage 36 · Query rewriting: HyDE, multi-query, decomposition**: Phase 19 · Lesson 67
