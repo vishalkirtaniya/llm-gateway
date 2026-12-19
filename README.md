@@ -176,7 +176,7 @@ Week 4. Retrieval-augmented generation from the ground up: the pipeline, then ch
 
 Week 5. Improve retrieval quality and build a measurable end-to-end RAG system. The focus moves from implementing individual retrieval techniques to understanding how they work together, where they fail, and how to evaluate their impact. Stage 33 is built; Stages 34 to 39 extend the existing Stage 28 RAG pipeline and Stages 29 to 32 retrieval components.
 
-- [ ] **Stage 33 · Advanced RAG**: Phase 11 · Lesson 07
+- [x] **Stage 33 · Advanced RAG**: Phase 11 · Lesson 07
   - Applied: metadata filtering before ranking, multi-query / step-back / HyDE query transforms fused by rank, and a claim-level faithfulness check that verifies numbers. Reuses Stage 32 (BM25, fusion, reranking) and Stage 29 (parent-child).
   - Files: `app/rag/advanced_rag.py`, `tests/test_advanced_rag.py`
   - Done when: `uv run pytest` passes.
