@@ -143,5 +143,12 @@ class Settings:
     QUERY_VARIANTS: int = 3
     FAITHFUL_MIN_OVERLAP: float = 0.5
 
+    # Stage 36: query rewriting
+    REWRITE_MAX_LLM_CALLS: int = 3
+    REWRITE_TIMEOUT_S: float = 10.0
+    REWRITE_MAX_SUBQUERIES: int = 4
+    REWRITE_HYDE_SENTENCES: int = 3
+    REWRITE_DUP_JACCARD: float = 0.8
+
 
 settings = Settings()

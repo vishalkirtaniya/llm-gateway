@@ -174,7 +174,7 @@ Week 4. Retrieval-augmented generation from the ground up: the pipeline, then ch
 
   ### Advanced RAG and Evaluation
 
-Week 5. Improve retrieval quality and build a measurable end-to-end RAG system. The focus moves from implementing individual retrieval techniques to understanding how they work together, where they fail, and how to evaluate their impact. Stage 33 is built; Stages 34 to 39 extend the existing Stage 28 RAG pipeline and Stages 29 to 32 retrieval components.
+Week 5. Improve retrieval quality and build a measurable end-to-end RAG system. The focus moves from implementing individual retrieval techniques to understanding how they work together, where they fail, and how to evaluate their impact. Stages 33 to 36 are built; Stages 37 to 39 extend the existing Stage 28 RAG pipeline and Stages 29 to 32 retrieval components.
 
 - [x] **Stage 33 · Advanced RAG**: Phase 11 · Lesson 07
   - Applied: metadata filtering before ranking, multi-query / step-back / HyDE query transforms fused by rank, and a claim-level faithfulness check that verifies numbers. Reuses Stage 32 (BM25, fusion, reranking) and Stage 29 (parent-child).
@@ -191,7 +191,7 @@ Week 5. Improve retrieval quality and build a measurable end-to-end RAG system. 
   - Files: `app/rag/cross_encoder.py`, `tests/test_cross_encoder.py`
   - Done when: a relevant document ranked lower by initial retrieval moves above less relevant candidates after reranking, document IDs and metadata remain intact, candidate limits are respected, and disabling the reranker preserves the original retrieval order.
 
-- [ ] **Stage 36 · Query rewriting: HyDE, multi-query, decomposition**: Phase 19 · Lesson 67
+- [x] **Stage 36 · Query rewriting: HyDE, multi-query, decomposition**: Phase 19 · Lesson 67
   - Applied: implement three query transformation strategies: HyDE generates a hypothetical answer document for embedding-based retrieval; multi-query generates alternative search queries and fuses their results; query decomposition breaks complex questions into smaller independently searchable questions. Preserve the original query, deduplicate retrieved documents, and compare transformed versus original retrieval using recall@k and MRR. Add call limits and fallback behaviour when query generation fails.
   - Files: `app/rag/query_rewriting.py`, `tests/test_query_rewriting.py`
   - Done when: multi-query retrieves relevant documents missed by the original query, HyDE improves retrieval on suitable questions, decomposition handles multi-part questions, duplicate documents are removed, and a failed transformation falls back to the original query without breaking the pipeline.
