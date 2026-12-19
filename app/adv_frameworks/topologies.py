@@ -13,7 +13,7 @@ Plus:      a supervisor built as *tool calls* on the Stage 9 registry and the
            Stage 11 AgentLoop (parity-tested against the plain supervisor),
            and `pick_topology`, the "do you even need this" checklist.
 
-Run:  python -m app.frameworks.topologies
+Run:  python -m app.adv_frameworks.topologies
 """
 
 from __future__ import annotations

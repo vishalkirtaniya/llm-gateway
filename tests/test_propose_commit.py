@@ -14,7 +14,7 @@ sys.path.insert(
 )  # lets "python tests/test_propose_commit.py" find app
 from app.agents.agent import AgentLoop  # Stage 11
 from app.agents.tools import build_default_registry  # Stage 9
-from app.frameworks.propose_commit import (  # the code under test
+from app.adv_frameworks.propose_commit import (  # the code under test
     ALL_YES,
     DROP,
     EMAIL,

@@ -131,5 +131,17 @@ class Settings:
     ROLES_MAX_ASKS: int = 2
     ROLES_VERIFY_TIMEOUT_S: float = 2.0
 
+    # Stage 32: hybrid retrieval
+    BM25_K1: float = 1.2
+    BM25_B: float = 0.75
+    RETRIEVAL_POOL: int = 30
+    RERANK_K: int = 3
+    RRF_K: int = 60
+    MIN_SPARSE: float = 0.5
+
+    # Stage 33: advanced RAG
+    QUERY_VARIANTS: int = 3
+    FAITHFUL_MIN_OVERLAP: float = 0.5
+
 
 settings = Settings()

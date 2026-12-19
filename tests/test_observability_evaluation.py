@@ -9,7 +9,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from app.config import settings
-from app.frameworks.obs_eval import (
+from app.adv_frameworks.observation_evals import (
     Criterion,
     LLMJudge,
     RuleJudge,
@@ -23,7 +23,7 @@ from app.frameworks.obs_eval import (
     retrieval_relevancy,
     signature,
 )
-from app.frameworks.observability import JsonlExporter, MemoryExporter, Tracer
+from app.adv_frameworks.observability import JsonlExporter, MemoryExporter, Tracer
 
 passed = 0
 

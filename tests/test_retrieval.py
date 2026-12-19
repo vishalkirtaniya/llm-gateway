@@ -12,7 +12,7 @@ import numpy as np
 
 from app.config import settings
 from app.rag.embedding_models import SparseIndex
-from app.rag.pipeline import (
+from app.rag.rag_pipeline import (
     OFF_TOPIC,
     RAG,
     SAMPLE_CASES,

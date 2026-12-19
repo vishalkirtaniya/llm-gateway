@@ -25,5 +25,10 @@ dependencies = [
 [dependency-groups]
 dev = [
     "pyright>=1.1.414",
+    "pytest>=9.2.0",
     "ruff>=0.17.6",
 ]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/test_advanced_rag.py", "tests/test_legacy_scripts.py"]
+pythonpath = ["."]

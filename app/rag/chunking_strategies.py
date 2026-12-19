@@ -31,7 +31,7 @@ from typing import Any, Awaitable, Callable, Dict, List, Optional, Sequence, Tup
 import numpy as np
 
 from ..foundation.embeddings import normalize
-from .pipeline import (
+from .rag_pipeline import (
     RAG,
     SAMPLE_CASES,
     SAMPLE_DOCS,

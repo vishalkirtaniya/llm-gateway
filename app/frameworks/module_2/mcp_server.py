@@ -13,10 +13,10 @@ Over stdio the protocol uses stdout, so NEVER print() in this file: a stray prin
 import os
 import httpx
 from dotenv import load_dotenv
-from ...config.py import settings
+from ...config import settings
 
 try:
-    from mcp.server.fastmcp import fastmcp
+    from mcp.server.fastmcp import FastMCP
 except ModuleNotFoundError:
     from mcp.server.mcpserver import MCPServer as FastMCP
 

@@ -31,8 +31,9 @@ try:
 except ImportError as exc:
     raise ImportError("Module 2 needs LangChain: run `uv add langchain`") from exc
 
-from .langchain_agent import _text as message_text
-from .langchain_agent import build_model
+from ...config import settings
+from ..module_1.langchain_agent import _text as message_text
+from ..module_1.langchain_agent import build_model
 from .langchain_data import build_sql_tool
 from .langchain_mcp import KIWI_SERVER, build_client
 

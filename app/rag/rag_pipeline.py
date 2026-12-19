@@ -10,7 +10,7 @@ The whole pattern in one file, with every step swappable:
     generate   extractive (offline) or LLM; cites sources; abstains when nothing relevant was found
     evaluate   recall@k, precision@k, MRR, abstention rate, faithfulness, chunk-size sweep
 
-Run:  python -m app.rag.pipeline          (offline, no API key needed)
+Run:  python -m app.rag.rag_pipeline          (offline, no API key needed)
 """
 
 from __future__ import annotations

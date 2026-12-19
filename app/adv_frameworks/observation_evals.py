@@ -13,7 +13,7 @@ three platforms sell on top of spans, built on the Stage 27 tracer:
     retrieval        RAG relevancy recorded on retriever spans
     pick_platform    Langfuse / Phoenix / Opik by need
 
-Run:  python -m app.frameworks.obs_eval
+Run:  python -m app.adv_frameworks.observation_evals
 """
 
 from __future__ import annotations

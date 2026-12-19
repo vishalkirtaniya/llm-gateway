@@ -6,7 +6,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from app.config import settings
-from app.frameworks.topologies import (
+from app.adv_frameworks.topologies import (
     PARTS,
     SPECIALISTS,
     TEAMS,

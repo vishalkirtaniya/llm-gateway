@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import numpy as np
 
-from app.rag.chunking import (
+from app.rag.chunking_strategies import (
     CASES,
     CONTRACT,
     CORPUS,
@@ -32,7 +32,7 @@ from app.rag.chunking import (
     recommend,
     split_sentences,
 )
-from app.rag.pipeline import RAG, SAMPLE_DOCS, Chunk
+from app.rag.rag_pipeline import RAG, SAMPLE_DOCS, Chunk
 
 passed = 0
 

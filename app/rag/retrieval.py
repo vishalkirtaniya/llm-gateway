@@ -31,7 +31,7 @@ import numpy as np
 from ..config import settings
 from ..foundation.embeddings import normalize
 from .embedding_models import mrr, ndcg_at_k, recall_at_k, rrf_fuse, weighted_fuse
-from .pipeline import STOP, Chunk, Hit
+from .rag_pipeline import STOP, Chunk, Hit
 
 Ranking = List[Tuple[float, int]]  # (score, doc index), best first
 

@@ -26,8 +26,8 @@ try:
 except ImportError as exc:
     raise ImportError("Module 2 needs LangChain: run `uv add langchain`") from exc
 
-from .langchain_agent import _text as message_text
-from .langchain_agent import build_model
+from ..module_1.langchain_agent import _text as message_text
+from ..module_1.langchain_agent import build_model
 
 # 1. State: read and write
 

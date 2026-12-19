@@ -14,7 +14,7 @@ method. Switching tool = changing OBS_BACKEND, not touching agent code.
     instrument    wraps a Stage 11 AgentLoop (llm + tool spans) without editing it
     exporters     memory, jsonl, console tree, and an OTLP adapter for the three tools
 
-Run:  python -m app.frameworks.observability
+Run:  python -m app.adv_frameworks.observability
 """
 
 from __future__ import annotations

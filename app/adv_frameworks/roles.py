@@ -12,7 +12,7 @@ The lesson's load-bearing rule is enforced by the builder, not by hope:
 Generated code is never `exec`'d in this process: it is AST-screened, then run
 in an isolated subprocess with a wall-clock timeout.
 
-Run:  python -m app.frameworks.roles
+Run:  python -m app.adv_frameworks.roles
 """
 
 from __future__ import annotations

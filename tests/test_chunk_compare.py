@@ -33,7 +33,7 @@ from app.rag.chunk_compare import (
     whole_document,
     with_summaries,
 )
-from app.rag.pipeline import RAG
+from app.rag.rag_pipeline import RAG
 
 passed = 0
 

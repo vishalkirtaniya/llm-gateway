@@ -28,7 +28,7 @@ import numpy as np
 
 from ..foundation.embeddings import normalize
 from .embedding_models import HashEmbedder
-from .pipeline import Chunk
+from .rag_pipeline import Chunk
 
 Span = Tuple[int, int]
 

@@ -22,9 +22,9 @@ except ImportError as exc:
         "Stage 21 needs LangChain: run `uv add langchain langchain-openai tavily-python`"
     ) from exc
 
-from ..agents.planner import maybe_await
-from ..agents.tools import ToolRegistry, build_default_registry
-from ..config import settings
+from ...agents.planner import maybe_await
+from ...agents.tools import ToolRegistry, build_default_registry
+from ...config import settings
 
 
 # 2. The model (openrouter specific code)

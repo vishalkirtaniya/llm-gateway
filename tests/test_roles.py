@@ -8,7 +8,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from app.config import settings
-from app.frameworks.roles import (
+from app.adv_frameworks.roles import (
     AllLLMError,
     Artifact,
     Check,

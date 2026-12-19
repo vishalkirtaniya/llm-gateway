@@ -34,12 +34,12 @@ except ImportError as exc:
         "The data bonus needs: `uv add langchain-community langchain-text-splitters sqlalchemy pypdf`"
     ) from exc
 
-from ..config import settings
-from ..foundation.llm_client import (
+from ...config import settings
+from ...foundation.llm_client import (
     embed,
 )  # the project's OpenRouter embeddings call (Stage 6)
-from .langchain_agent import _text as message_text
-from .langchain_agent import build_model
+from ..module_1.langchain_agent import _text as message_text
+from ..module_1.langchain_agent import build_model
 
 DATA_DIR = Path(__file__).resolve().parents[2] / "data" / "langchain"
 CHINOOK_PATH = DATA_DIR / "Chinook.db"  # a sample music-store SQLite database

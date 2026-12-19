@@ -13,7 +13,7 @@ core sit the production lessons from the lesson, each one a small, testable piec
 Workers are injected (`WorkerFn`), so the same lead drives scripted workers in
 tests and real LLM workers through `llm_planner` / `llm_worker`.
 
-Run:  python -m app.frameworks.orchestrator
+Run:  python -m app.adv_frameworks.orchestrator
 """
 
 from __future__ import annotations

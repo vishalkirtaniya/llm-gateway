@@ -14,7 +14,7 @@ audit trail), a `committing` state so a crash between "ran" and "recorded" canno
 VERIFIES before it ever retries.
 
 Run:
-    python -m app.frameworks.propose_commit     # offline demo: approval, retries, rubber stamps, crash, agent, restart
+    python -m app.adv_frameworks.propose_commit     # offline demo: approval, retries, rubber stamps, crash, agent, restart
 """
 
 import argparse  # command-line options
@@ -37,7 +37,7 @@ from ..agents.tools import (
     ToolRegistry,
 )  # Stage 9: the tools we put the gate in front of
 from ..config import settings  # Stage 1 settings: all our limits live there
-from .state_machine import (
+from ..frameworks.state_machine import (
     END,
     JsonFileSaver,
     MemorySaver,

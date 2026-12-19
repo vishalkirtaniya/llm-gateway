@@ -28,8 +28,9 @@ except ImportError as exc:
             "Module 2 needs the MCP adapters: run `uv sync`"
             ) from exc
 
-from ../module_1/langchain_agent import _text as message_text
-from ../module_1/langchain_agent import build_model
+from ...config import settings
+from ..module_1.langchain_agent import _text as message_text
+from ..module_1.langchain_agent import build_model
 
 SERVER_PATH = Path(__file__).resolve().with_name("mcp_server.py")
 RETRYABLE_MCP_CODES = {-32603}
