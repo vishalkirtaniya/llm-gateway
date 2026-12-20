@@ -201,7 +201,7 @@ Week 5. Improve retrieval quality and build a measurable end-to-end RAG system. 
   - Files: `app/rag/evaluation.py`, `tests/test_rag_evaluation.py`, `data/evaluation/`
   - Done when: every retrieval metric matches hand-calculated test cases, evaluation runs against a fixed dataset, results are reproducible, per-query failures can be inspected, and changing retrieval configurations produces a comparable metrics report.
 
-- [ ] **Stage 38 · End-to-end RAG system**: Phase 19 · Lesson 69
+- [x] **Stage 38 · End-to-end RAG system**: Phase 19 · Lesson 69
   - Applied: integrate the individual components into one configurable RAG pipeline: document ingestion, chunking, embedding, hybrid retrieval, metadata filtering, reranking, query transformation, context construction, generation, and source attribution. Add configurable retrieval and reranking limits, token budgets, timeouts, and fallbacks. Expose intermediate retrieval results and evaluation metrics so the entire pipeline can be debugged and benchmarked.
   - Files: `app/rag/system.py`, `tests/test_rag_system.py`
   - Done when: the complete pipeline answers questions using retrieved evidence, returns correctly attributed sources, handles irrelevant questions through abstention, survives optional component failures through fallbacks, and passes integration tests using the existing evaluation dataset.
