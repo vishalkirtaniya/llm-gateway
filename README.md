@@ -206,7 +206,7 @@ Week 5. Improve retrieval quality and build a measurable end-to-end RAG system. 
   - Files: `app/rag/system.py`, `tests/test_rag_system.py`
   - Done when: the complete pipeline answers questions using retrieved evidence, returns correctly attributed sources, handles irrelevant questions through abstention, survives optional component failures through fallbacks, and passes integration tests using the existing evaluation dataset.
 
-- [ ] **Stage 39 · LLM evaluation: RAGAS, DeepEval, G-Eval**: Phase 5 · Lesson 27
+- [x] **Stage 39 · LLM evaluation: RAGAS, DeepEval, G-Eval**: Phase 5 · Lesson 27
   - Applied: integrate and compare three evaluation approaches: RAGAS for reference-free RAG metrics, DeepEval for test-driven LLM evaluation, and G-Eval for rubric-based model judging. Evaluate faithfulness, answer relevancy, contextual precision, contextual recall, and correctness where reference answers are available. Build a common evaluation interface so different frameworks can run against the same RAG outputs; record judge model, prompts, scores, execution time, and evaluation failures. Compare automated judge scores against a small manually reviewed dataset.
   - Files: `app/rag/evaluators.py`, `tests/test_rag_evaluators.py`, `data/evaluation/`
   - Done when: each evaluator runs against the same test cases, scores are normalized into a common report format, evaluator failures are reported as unjudged rather than zero, and automated evaluation results can be compared with manually reviewed examples.

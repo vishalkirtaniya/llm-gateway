@@ -1,0 +1,203 @@
+{
+  "description": "Hand-labelled RAG outputs for comparing automated judges with manual review. Scores are 0-1. These labels were written as a stand-in: replace or extend them with real reviewers' labels (the calibration guidance asks for 50+).",
+  "cases": [
+    {
+      "id": "r01",
+      "question": "When was the first iPhone released?",
+      "contexts": [
+        "Apple released the first iPhone on June 29, 2007.",
+        "Steve Jobs announced the iPhone at Macworld in January 2007."
+      ],
+      "answer": "The first iPhone was released on June 29, 2007.",
+      "reference": "June 29, 2007.",
+      "human": {
+        "faithfulness": 1,
+        "answer_relevancy": 1,
+        "context_precision": 1,
+        "context_recall": 1,
+        "correctness": 1
+      },
+      "note": "good answer"
+    },
+    {
+      "id": "r02",
+      "question": "When was the first iPhone released?",
+      "contexts": [
+        "Apple released the first iPhone on June 29, 2007.",
+        "The moon landing was in 1969."
+      ],
+      "answer": "The first iPhone launched on June 29, 2006, shortly after the moon landing.",
+      "reference": "June 29, 2007.",
+      "human": {
+        "faithfulness": 0,
+        "answer_relevancy": 0.8,
+        "context_precision": 1,
+        "context_recall": 1,
+        "correctness": 0
+      },
+      "note": "hallucinated date"
+    },
+    {
+      "id": "r03",
+      "question": "When was the first iPhone released?",
+      "contexts": [
+        "Apple released the first iPhone on June 29, 2007.",
+        "Android launched in 2008."
+      ],
+      "answer": "Apple is a technology company based in Cupertino.",
+      "reference": "June 29, 2007.",
+      "human": {
+        "faithfulness": 0,
+        "answer_relevancy": 0.1,
+        "context_precision": 1,
+        "context_recall": 1,
+        "correctness": 0
+      },
+      "note": "off-topic answer"
+    },
+    {
+      "id": "r04",
+      "question": "What is the abort threshold for multipart uploads?",
+      "contexts": [
+        "The abort threshold is configured per bucket at three failed parts. Past that threshold the upload is aborted.",
+        "Stale records are dropped from the in-memory cache after a TTL. This is unrelated to the upload abort threshold."
+      ],
+      "answer": "The abort threshold is three failed parts per bucket. Past that the upload is aborted.",
+      "reference": "three failed parts",
+      "human": {
+        "faithfulness": 1,
+        "answer_relevancy": 1,
+        "context_precision": 1,
+        "context_recall": 1,
+        "correctness": 1
+      },
+      "note": "good answer, distractor ranked second"
+    },
+    {
+      "id": "r05",
+      "question": "What is the abort threshold for multipart uploads?",
+      "contexts": [
+        "Stale records are dropped from the in-memory cache after a TTL. This is unrelated to the upload abort threshold.",
+        "The abort threshold is configured per bucket at three failed parts. Past that threshold the upload is aborted."
+      ],
+      "answer": "The abort threshold is three failed parts per bucket. Past that the upload is aborted.",
+      "reference": "three failed parts",
+      "human": {
+        "faithfulness": 1,
+        "answer_relevancy": 1,
+        "context_precision": 0.5,
+        "context_recall": 1,
+        "correctness": 1
+      },
+      "note": "same, distractor ranked first"
+    },
+    {
+      "id": "r06",
+      "question": "What is the abort threshold for multipart uploads?",
+      "contexts": [
+        "The abort threshold is configured per bucket at three failed parts. Past that threshold the upload is aborted.",
+        "Stale records are dropped from the in-memory cache after a TTL. This is unrelated to the upload abort threshold."
+      ],
+      "answer": "The abort threshold is five failed parts per bucket.",
+      "reference": "three failed parts",
+      "human": {
+        "faithfulness": 0,
+        "answer_relevancy": 1,
+        "context_precision": 1,
+        "context_recall": 1,
+        "correctness": 0
+      },
+      "note": "wrong number"
+    },
+    {
+      "id": "r07",
+      "question": "Where is authorization centralized?",
+      "contexts": [
+        "Authorization is centralized in check_permission which evaluates a policy against principal, resource, and action.",
+        "A central permission gate inherits roles from the parent group. This document does not describe the authorization implementation; see d4."
+      ],
+      "answer": "Authorization is centralized in check_permission, which evaluates a policy against the principal, resource, and action. It also caches every decision for an hour.",
+      "reference": "check_permission",
+      "human": {
+        "faithfulness": 0.5,
+        "answer_relevancy": 0.9,
+        "context_precision": 1,
+        "context_recall": 1,
+        "correctness": 0.5
+      },
+      "note": "extra unsupported claim"
+    },
+    {
+      "id": "r08",
+      "question": "How do production search engines combine lexical and semantic retrieval?",
+      "contexts": [
+        "Production search combines lexical and semantic retrieval through reciprocal rank fusion at k = 60.",
+        "Multiple query results can be combined by simple union or by intersection. Production engines prefer rank fusion; see d6."
+      ],
+      "answer": "They use reciprocal rank fusion at k = 60.",
+      "reference": "reciprocal rank fusion",
+      "human": {
+        "faithfulness": 1,
+        "answer_relevancy": 1,
+        "context_precision": 1,
+        "context_recall": 1,
+        "correctness": 1
+      },
+      "note": "good answer"
+    },
+    {
+      "id": "r09",
+      "question": "How do you stop a long-running worker?",
+      "contexts": [
+        "The worker pool is sized by p95 demand. Long-running workers are recycled when the pool is overprovisioned.",
+        "Plan for one kilobyte per vector at 256 dimensions in float32 inside the in-memory ANN index."
+      ],
+      "answer": "Send it a cancellation signal, which stops the worker and releases the queue slot.",
+      "reference": "cancellation signal",
+      "human": {
+        "faithfulness": 0,
+        "answer_relevancy": 1,
+        "context_precision": 0,
+        "context_recall": 0,
+        "correctness": 1
+      },
+      "note": "correct but not in the retrieved context"
+    },
+    {
+      "id": "r10",
+      "question": "What is the abort threshold and how is the worker pool sized?",
+      "contexts": [
+        "The abort threshold is configured per bucket at three failed parts. Past that threshold the upload is aborted.",
+        "The worker pool is sized by p95 demand. Long-running workers are recycled when the pool is overprovisioned."
+      ],
+      "answer": "The abort threshold is three failed parts per bucket.",
+      "reference": "three failed parts; the worker pool is sized by p95 demand",
+      "human": {
+        "faithfulness": 1,
+        "answer_relevancy": 0.6,
+        "context_precision": 1,
+        "context_recall": 1,
+        "correctness": 0.5
+      },
+      "note": "answers half the question"
+    },
+    {
+      "id": "r11",
+      "question": "How is the worker pool sized?",
+      "contexts": [
+        "Authorization is centralized in check_permission which evaluates a policy against principal, resource, and action.",
+        "The worker pool is sized by p95 demand. Long-running workers are recycled when the pool is overprovisioned."
+      ],
+      "answer": "The worker pool is sized by p95 demand.",
+      "reference": "p95 demand",
+      "human": {
+        "faithfulness": 1,
+        "answer_relevancy": 1,
+        "context_precision": 0.5,
+        "context_recall": 1,
+        "correctness": 1
+      },
+      "note": "relevant chunk ranked second"
+    }
+  ]
+}
