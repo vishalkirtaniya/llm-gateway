@@ -1,0 +1,50 @@
+{
+  "d1": {
+    "title": "AbortMultipartOnFail",
+    "body": "AbortMultipartOnFail aborts an in-flight S3 multipart upload and decrements the per-bucket retry budget."
+  },
+  "d2": {
+    "title": "Uploading large files",
+    "body": "Large files are split into parts. Cancelled uploads release the reserved keys after three failed parts."
+  },
+  "d3": {
+    "title": "Abort threshold",
+    "body": "The abort threshold is configured per bucket at three failed parts. Past that threshold the upload is aborted."
+  },
+  "d4": {
+    "title": "check_permission",
+    "body": "Authorization is centralized in check_permission which evaluates a policy against principal, resource, and action."
+  },
+  "d5": {
+    "title": "Policy engine",
+    "body": "The policy engine wraps an OPA runtime and exposes evaluate; cached for a configured TTL."
+  },
+  "d6": {
+    "title": "Rank fusion",
+    "body": "Production search combines lexical and semantic retrieval through reciprocal rank fusion at k = 60."
+  },
+  "d7": {
+    "title": "Cancellation",
+    "body": "Long-running jobs accept a cancellation signal that stops the worker and releases the queue slot."
+  },
+  "d8": {
+    "title": "Index sizing",
+    "body": "Plan for one kilobyte per vector at 256 dimensions in float32 inside the in-memory ANN index."
+  },
+  "d9": {
+    "title": "Drop policy for stale records",
+    "body": "Stale records are dropped from the in-memory cache after a TTL. This is unrelated to the upload abort threshold."
+  },
+  "d10": {
+    "title": "Worker pool sizing",
+    "body": "The worker pool is sized by p95 demand. Long-running workers are recycled when the pool is overprovisioned."
+  },
+  "d11": {
+    "title": "Permission inheritance",
+    "body": "A central permission gate inherits roles from the parent group. This document does not describe the authorization implementation; see d4."
+  },
+  "d12": {
+    "title": "Combining query results",
+    "body": "Multiple query results can be combined by simple union or by intersection. Production engines prefer rank fusion; see d6."
+  }
+}

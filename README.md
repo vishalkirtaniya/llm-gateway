@@ -196,7 +196,7 @@ Week 5. Improve retrieval quality and build a measurable end-to-end RAG system. 
   - Files: `app/rag/query_rewriting.py`, `tests/test_query_rewriting.py`
   - Done when: multi-query retrieves relevant documents missed by the original query, HyDE improves retrieval on suitable questions, decomposition handles multi-part questions, duplicate documents are removed, and a failed transformation falls back to the original query without breaking the pipeline.
 
-- [ ] **Stage 37 · RAG evaluation**: Phase 19 · Lesson 68
+- [x] **Stage 37 · RAG evaluation**: Phase 19 · Lesson 68
   - Applied: build a repeatable retrieval and generation evaluation harness using a fixed question set with expected answers and relevant document IDs. Measure precision@k, recall@k, MRR, and nDCG@10 for retrieval; evaluate faithfulness, answer relevance, and context relevance for generated answers. Compare chunking, embedding, hybrid retrieval, reranking, and query rewriting configurations. Store per-query results and aggregate metrics so regressions are visible.
   - Files: `app/rag/evaluation.py`, `tests/test_rag_evaluation.py`, `data/evaluation/`
   - Done when: every retrieval metric matches hand-calculated test cases, evaluation runs against a fixed dataset, results are reproducible, per-query failures can be inspected, and changing retrieval configurations produces a comparable metrics report.

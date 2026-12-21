@@ -1,0 +1,120 @@
+[
+  {
+    "qid": "q1",
+    "query": "what is the threshold before a multipart upload is dropped",
+    "gold_doc_ids": [
+      "d3",
+      "d1"
+    ],
+    "gold_answer_substring": "three failed parts",
+    "graded_relevance": {
+      "d3": 3,
+      "d1": 2,
+      "d2": 1
+    },
+    "slice": "paraphrased",
+    "answerable": true
+  },
+  {
+    "qid": "q2",
+    "query": "where is the central permission gate",
+    "gold_doc_ids": [
+      "d4"
+    ],
+    "gold_answer_substring": "check_permission",
+    "graded_relevance": {
+      "d4": 3,
+      "d5": 2
+    },
+    "slice": "paraphrased",
+    "answerable": true
+  },
+  {
+    "qid": "q3",
+    "query": "how do production search engines fuse two retrievers",
+    "gold_doc_ids": [
+      "d6"
+    ],
+    "gold_answer_substring": "reciprocal rank fusion",
+    "graded_relevance": {
+      "d6": 3,
+      "d12": 1
+    },
+    "slice": "paraphrased",
+    "answerable": true
+  },
+  {
+    "qid": "q4",
+    "query": "how do you stop a long-running worker",
+    "gold_doc_ids": [
+      "d7"
+    ],
+    "gold_answer_substring": "cancellation signal",
+    "graded_relevance": {
+      "d7": 3,
+      "d10": 1
+    },
+    "slice": "paraphrased",
+    "answerable": true
+  },
+  {
+    "qid": "q5",
+    "query": "AbortMultipartOnFail",
+    "gold_doc_ids": [
+      "d1"
+    ],
+    "gold_answer_substring": "retry budget",
+    "graded_relevance": {
+      "d1": 3
+    },
+    "slice": "literal",
+    "answerable": true
+  },
+  {
+    "qid": "q6",
+    "query": "how is the worker pool sized",
+    "gold_doc_ids": [
+      "d10"
+    ],
+    "gold_answer_substring": "p95 demand",
+    "graded_relevance": {
+      "d10": 3,
+      "d7": 1
+    },
+    "slice": "literal",
+    "answerable": true
+  },
+  {
+    "qid": "q7",
+    "query": "what is the abort threshold for uploads and how do I cancel a long-running job",
+    "gold_doc_ids": [
+      "d3",
+      "d7"
+    ],
+    "gold_answer_substring": "three failed parts",
+    "graded_relevance": {
+      "d3": 3,
+      "d7": 3
+    },
+    "slice": "multi-topic",
+    "answerable": true
+  },
+  {
+    "qid": "u1",
+    "query": "what is the capital of France",
+    "gold_doc_ids": [],
+    "gold_answer_substring": "",
+    "graded_relevance": {},
+    "slice": "unanswerable",
+    "answerable": false
+  },
+  {
+    "qid": "u2",
+    "query": "who won the world cup",
+    "gold_doc_ids": [],
+    "gold_answer_substring": "",
+    "graded_relevance": {},
+    "slice": "unanswerable",
+    "answerable": false
+  }
+]
